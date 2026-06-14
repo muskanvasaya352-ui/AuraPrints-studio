@@ -1,0 +1,726 @@
+/* ==========================================================================
+   🌸 AURA PRINTS - THE PASTEL CLOUD PREMIUM RESPONSIVE STYLING
+   ========================================================================== */
+
+/* ── 1. GLOBAL VARIABLES & RESET ── */
+:root {
+    --bg-color: #FAF6F0;       /* Soft Cream White */
+    --card-bg: #F3E9E5;        /* Milky Nude Pink */
+    --accent-lavender: #E3DFF2; /* Soft Lavender */
+    --accent-pink: #F5D5D5;     /* Warm Rose Pink */
+    --text-main: #3A2E2B;       /* Deep Plum Charcoal */
+    --text-muted: #7A6A65;     /* Muted Dusty Brown */
+    --white: #FFFFFF;
+    --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* ── 2. RESPONSIVE NAVBAR ── */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--card-bg);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+}
+
+.logo span {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.nav-links a:hover {
+    color: var(--text-muted);
+}
+
+.cart-icon {
+    position: relative;
+    cursor: pointer;
+    font-size: 1.3rem;
+}
+
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--text-main);
+    color: var(--white);
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* ── 3. HERO BANNER ── */
+.hero {
+    background: linear-gradient(135deg, var(--accent-pink) 0%, var(--accent-lavender) 100%);
+    padding: 8rem 2rem 5rem 2rem;
+    text-align: center;
+}
+
+.hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    letter-spacing: -1px;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+/* ── 4. CONTROLS SECTION (SEARCH & FILTERS) ── */
+.controls-section {
+    max-width: 1200px;
+    margin: 3rem auto 1rem auto;
+    padding: 0 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+}
+
+.search-inside-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+#searchInput {
+    width: 100%;
+    padding: 14px 20px 14px 45px; /* Padding ko thoda set kiya */
+    border: 1px solid var(--card-bg);
+    background-color: var(--white);
+    border-radius: 30px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-smooth);
+    box-sizing: border-box; /* Isse width 100% lene par bar bahar nahi bhagega */
+}
+
+#searchInput:focus {
+    border-color: var(--text-muted);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05); /* Ek soft glow effect ke liye */
+}
+
+.filter-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 0.8rem;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    max-width: 100%;
+}
+
+.filter-btn {
+    background-color: var(--white);
+    border: 1px solid var(--card-bg);
+    padding: 0.6rem 1.4rem;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--transition-smooth);
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background-color: var(--text-main);
+    color: var(--white);
+    border-color: var(--text-main);
+}
+
+/* ── 5. RESPONSIVE CSS GRID FOR PRODUCTS ── */
+.products-main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background-color: var(--white);
+    border-radius: 16px;
+    padding: 1rem;
+    border: 1px solid var(--card-bg);
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(58, 46, 43, 0.05);
+}
+
+.product-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    background-color: var(--bg-color);
+}
+
+.product-card h3 {
+    font-size: 1.05rem;
+    margin: 1rem 0 0.3rem 0;
+    font-weight: 600;
+}
+
+.product-card .category {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+}
+
+.product-card .price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    margin-top: auto;
+    margin-bottom: 1rem;
+}
+
+.add-to-cart-btn {
+    width: 100%;
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    border: none;
+    padding: 0.75rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--text-main);
+    color: var(--white);
+}
+
+/* ── 6. RESPONSIVE CONTACT SECTION ── */
+.contact-section {
+    background-color: var(--accent-lavender);
+    padding: 5rem 2rem;
+    margin-top: 5rem;
+}
+
+.contact-container {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contact-container h2 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.contact-container p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+.contact-form {
+    background-color: var(--white);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group input, .form-group textarea {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid var(--card-bg);
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    outline: none;
+    font-size: 0.95rem;
+    transition: var(--transition-smooth);
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    border-color: var(--text-muted);
+    background-color: var(--white);
+}
+
+.contact-submit-btn {
+    background-color: var(--text-main);
+    color: var(--white);
+    border: none;
+    padding: 1rem;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.contact-submit-btn:hover {
+    transform: translateY(-2px);
+}
+
+.no-products {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 3rem;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* ── 7. MEDIA QUERIES ── */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+    .contact-form {
+        padding: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 1.2rem;
+    }
+}
+#searchInput {
+    width: 100%;
+    padding: 14px 20px 14px 45px; /* Padding ko thoda set kiya */
+    border: 1px solid var(--card-bg);
+    background-color: var(--white);
+    border-radius: 30px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-smooth);
+    box-sizing: border-box; /* Isse width 100% lene par bar bahar nahi bhagega */
+}
+
+#searchInput:focus {
+    border-color: var(--text-muted);
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.05); /* Ek soft glow effect ke liye */
+}
+/* ==========================================
+   ✨ SUPER DREAMY & MAGICAL EFFECTS ✨
+   ========================================== */
+
+/* 1. Page Load Animation (Wallpapers smooth upar aayenge) */
+@keyframes dreamyFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    animation: dreamyFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Har card thoda ruk-ruk kar aayega taaki wave jaisa effect bane */
+.product-card:nth-child(1) { animation-delay: 0.05s; }
+.product-card:nth-child(2) { animation-delay: 0.1s; }
+.product-card:nth-child(3) { animation-delay: 0.15s; }
+.product-card:nth-child(4) { animation-delay: 0.2s; }
+.product-card:nth-child(5) { animation-delay: 0.25s; }
+
+/* 2. Glassmorphism Effect for Search Bar & Navbar */
+.navbar, .search-box {
+    background: rgba(255, 255, 255, 0.4) !important; /* Semi-transparent */
+    backdrop-filter: blur(12px); /* Piche ka area dhundhla (blur) ho jayega */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* ==========================================
+   ✨ MAGICAL SPARKS EFFECT ON HOVER ✨
+   ========================================== */
+
+/* Image container ke upar sparks ka base taiyar karna */
+.image-container::before,
+.image-container::after {
+    content: '✨'; /* Real sparkle emoji/icon */
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Ekdum clean aur normal standard cards */
+.product-card {
+    background: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Simple download button */
+.download-btn {
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+    background: #111111;
+    color: #ffffff !important;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    margin-top: 15px;
+    cursor: pointer;
+}
+/* ==========================================
+   🌸 SHOPPING BAG (CART) SIDEBAR STYLING 
+   ========================================== */
+
+/* Cart Sidebar ka base design (Right side mein chhupa rahega) */
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px; /* Shuruat mein screen ke bahar rahega */
+    width: 380px;
+    height: 100%;
+    background: #ffffff;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.05);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Jab Cart Open hoga tab yeh class add hogi JavaScript se */
+.cart-sidebar.open {
+    right: 0; /* Screen par andar aa jayega */
+}
+
+/* Background blur overlay */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    display: none;
+}
+.cart-overlay.open {
+    display: block;
+}
+
+/* Cart Header */
+.cart-header {
+    padding: 20px;
+    border-bottom: 1px solid #f5f5f5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.close-cart-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: #666;
+}
+
+/* Cart Items Container */
+.cart-items-container {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Cart Footer & Checkout */
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid #f5f5f5;
+    background: #fafafa;
+}
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.checkout-btn {
+    width: 100%;
+    padding: 13px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 25px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.checkout-btn:hover { background: #333; }
+
+/* 🛒 Naya Add to Bag Button (Pill Shape) */
+.add-to-bag-btn {
+    width: 100%;
+    padding: 11px 0;
+    background: #f0f0f0;
+    color: #111;
+    border: none;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.add-to-bag-btn:hover {
+    background: #e2e2e2;
+}
+
+/* Cart Item Row */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f9f9f9;
+}
+.cart-item-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+.cart-item-info { flex: 1; }
+.cart-item-info h4 { margin: 0 0 5px 0; font-size: 0.95rem; }
+.cart-item-price { font-size: 0.9rem; color: #666; }
+.remove-item-btn {
+    background: none;
+    border: none;
+    color: #ff5c5c;
+    cursor: pointer;
+}
+/* ==========================================
+   🔒 CHECKOUT MODAL STYLING
+   ========================================== */
+.checkout-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 90%;
+    max-width: 450px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    z-index: 1001;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Jab modal khulega */
+.checkout-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-content {
+    position: relative;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #999;
+}
+
+.checkout-download-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+}
+
+.modal-download-link {
+    color: #b19ffb;
+    text-decoration: none;
+    font-weight: 600;
+}
+/* ==========================================
+   🌸 AESTHETIC FOOTER STYLING
+   ========================================== */
+.main-footer {
+    background: #fafafa;
+    border-top: 1px solid #f0f0f0;
+    padding: 50px 0 20px 0;
+    margin-top: 80px;
+    font-family: inherit;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-brand p {
+    color: #777;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    line-height: 1.6;
+    max-width: 300px;
+}
+
+.footer-links-col h4,
+.footer-socials h4 {
+    font-size: 1rem;
+    color: #111;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.footer-links-col a {
+    display: block;
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+    transition: color 0.2s;
+}
+
+.footer-links-col a:hover {
+    color: #b19ffb; /* Soft pastel purple on hover */
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #444;
+    font-size: 1.2rem;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.social-icons a:hover {
+    color: #b19ffb;
+    transform: translateY(-3px);
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0 auto;
+    padding: 20px 20px 0 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    color: #999;
+    font-size: 0.85rem;
+}
+
+/* Mobile responsive banane ke liye */
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        text-align: center;
+    }
+    .footer-brand p {
+        margin: 15px auto 0 auto;
+    }
+    .social-icons {
+        justify-content: center;
+    }
+}

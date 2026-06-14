@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPrints | Aesthetic Digital Wallpapers</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Shopping Bag 🌸</h3>
+            <button class="close-cart-btn" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="cartItemsContainer" class="cart-items-container">
+            </div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>Total Amount:</span>
+                <span id="cartTotal">₹0</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Checkout Now</button>
+        </div>
+    </div>
+    <div id="cartOverlay" class="cart-overlay" onclick="toggleCart()"></div>
+
+
+    <div id="checkoutModal" class="checkout-modal">
+        <div class="modal-content">
+            <button class="close-modal-btn" onclick="closeCheckoutModal()"><i class="fas fa-times"></i></button>
+            
+            <div id="modalStep1">
+                <h3>Secure Checkout 🔒</h3>
+                <p>Enter your email to receive your aesthetic digital downloads instantly!</p>
+                <form id="checkoutForm" onsubmit="processCheckout(event)">
+                    <div class="form-group" style="margin: 20px 0;">
+                        <input type="email" id="checkoutEmail" placeholder="yourname@email.com" required style="width:100%; padding:12px; border-radius:25px; border:1px solid #ddd; outline:none; box-sizing: border-box;">
+                    </div>
+                    <button type="submit" class="contact-submit-btn" style="width:100%;">Pay & Get Downloads</button>
+                </form>
+            </div>
+            
+            <div id="modalStep2" style="display: none; text-align: center;">
+                <div class="success-icon" style="font-size: 3rem; color: #b19ffb; margin-bottom: 15px;">✨ 🛍️ ✨</div>
+                <h3>Payment Successful!</h3>
+                <p>Thank you for shopping with AuraPrints. Your downloads are ready below:</p>
+                <div id="checkoutDownloadsList" style="margin: 20px 0; max-height: 200px; overflow-y: auto;">
+                    </div>
+                <button onclick="closeCheckoutModal()" class="add-to-bag-btn" style="background:#111; color:#fff;">Done</button>
+            </div>
+        </div>
+    </div>
+    <div id="modalOverlay" class="cart-overlay" onclick="closeCheckoutModal()"></div>
+
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">AuraPrints<span>.studio</span></div>
+            <div class="nav-links">
+                <a href="#shop-section">Shop</a>
+                <a href="#contact-section">Contact</a>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-bag"></i>
+                <span id="cartCount" class="cart-count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Aesthetic Digital Wallpapers</h1>
+            <p>Give your devices a cozy, dreamy, and soft pastel make-over ✨</p>
+        </div>
+    </header>
+
+    <section id="shop-section" class="controls-section">
+        <div class="search-box">
+            <i class="fas fa-search search-inside-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search wallpapers (e.g., cloud, pink, minimal)...">
+        </div>
+        <div class="filter-wrapper">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">All Pixels</button>
+                <button class="filter-btn" onclick="filterCategory('phone', this)">Phone</button>
+                <button class="filter-btn" onclick="filterCategory('desktop', this)">Desktop</button>
+                <button class="filter-btn" onclick="filterCategory('planner', this)">Planners</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="products-main">
+        <div id="productsGrid" class="product-grid"></div>
+    </main>
+
+    <section id="contact-section" class="contact-section">
+        <div class="contact-container">
+            <h2>Get In Touch 🌸</h2>
+            <p>Have questions about your digital downloads? Drop us a message!</p>
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you! AuraPrints will contact you soon. ✨');">
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email Address" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="5" placeholder="How can we help you with your aesthetic setup?" required></textarea>
+                </div>
+                <button type="submit" class="contact-submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo">AuraPrints<span>.studio</span></div>
+                <p>Bringing cozy, dreamy, and aesthetic pastel vibes to your everyday digital screens. ✨</p>
+            </div>
+            <div class="footer-links-col">
+                <h4>Quick Links</h4>
+                <a href="#shop-section">Shop Pixels</a>
+                <a href="#contact-section">Get In Touch</a>
+            </div>
+            <div class="footer-socials">
+                <h4>Follow Our Aesthetic</h4>
+                <div class="social-icons">
+                    <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://pinterest.com" target="_blank"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" target="_blank"><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AuraPrints.studio. Made with love for cozy setups. 🌸</p>
+        </div>
+    </footer>
+    <script src="js/data.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>
